@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Bot</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="chatbot" id="chatbot">
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="persona-eyebrow">Companions</div>
+            <h2>Chats</h2>
+        </div>
+
+        <div class="persona-list" id="personaList"></div>
+    </div>
+
+    <div class="sidebar-backdrop"
+         id="sidebarBackdrop"
+         onclick="closeSidebar()"></div>
+
+    <div class="chat-panel">
+
+        <div class="header">
+
+            <div class="left">
+                <button class="menu-btn"
+                        onclick="toggleSidebar()"
+                        aria-label="Show companions">
+                    ☰
+                </button>
+
+                <span class="avatar-small" id="headerAvatar"></span>
+
+                <div class="header-text">
+                    <span id="headerName">Select a companion</span>
+                </div>
+            </div>
+
+            <div class="left" style="gap:10px;">
+                <span class="status">
+                    <span class="dot"></span>
+                    Online
+                </span>
+            </div>
+
+        </div>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="prompt"
+                placeholder="Select a companion first..."
+                autocomplete="off"
+                disabled
+            >
+
+            <button
+                id="sendBtn"
+                onclick="sendMessage()"
+                disabled>
+                Send
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
