@@ -1,52 +1,56 @@
-AI Chatbot
+# AI Persona Chatbot
 
-A multi-persona chatbot where users can chat with different AI characters. Each persona has its own personality and responds differently based on its system prompt.
+A multi-persona chatbot where users can interact with different AI characters. Each persona has its own personality and responds differently based on its system prompt.
 
-The chatbot currently includes five personas:
+## Available Personas
 
-Father – Practical and disciplined advice
-Mother – Caring and supportive responses
-Doctor – General health guidance
-Motivator – Encouragement and motivation
-Study Buddy – Helps with learning and doubts
-Features:
-Chat with different AI personas
-Each persona has its own conversation history
-Switch between personas without losing previous conversations
-Responsive chat interface
-Backend API to communicate with the Groq API
-API key stored using environment variables
-Tech Stack
-HTML
-CSS
-JavaScript
-Node.js
-Express.js
-Groq API
-dotenv
-How It Works
+- **Father:** Practical and disciplined advice.
+- **Mother:** Caring and supportive responses.
+- **Doctor:** General health information.
+- **Motivator:** Encouragement and motivation.
+- **Study Buddy:** Learning support and help with doubts.
 
-The user selects a persona and sends a message from the frontend.
+## Features
 
+- Chat with five different AI personas.
+- Separate conversation history for each persona.
+- Switch between personas without losing previous conversations during the active session.
+- Typing indicator while the AI generates a response.
+- Clear the current conversation.
+- Responsive chat interface.
+- Backend integration with Groq API.
+- API key managed through environment variables.
+
+## Tech Stack
+
+HTML, CSS, JavaScript, Node.js, Express.js, Groq API, dotenv.
+
+## How It Works
+
+```text
+User Message
+     ↓
 Frontend
-   ↓
+     ↓
 POST /api/chat
-   ↓
+     ↓
 Node.js + Express
-   ↓
+     ↓
 Groq API
-   ↓
+     ↓
 AI Response
-   ↓
+     ↓
 Frontend
+```
 
-The frontend sends the selected persona's system prompt and conversation history to the backend. The backend then sends the request to the Groq API and returns the response to the frontend.
+The frontend sends the selected persona's system prompt and conversation history to the backend. The backend communicates with Groq and returns the generated response.
 
-The backend is used to keep the API key out of the frontend code.
+The API key stays on the backend instead of being exposed in frontend code.
 
-Project Structure
+## Project Structure
+
+```text
 AI-Chatbot/
-│
 ├── index.html
 ├── style.css
 ├── script.js
@@ -55,26 +59,55 @@ AI-Chatbot/
 ├── package-lock.json
 ├── .env
 └── .gitignore
-Setup
-1. Install the dependencies
+```
+
+## Setup
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/AyushTripathi327/ai-persona-chatbot.git
+cd ai-persona-chatbot
+```
+
+**2. Install dependencies**
+
+```bash
 npm install
-2. Create a .env file
+```
+
+**3. Create a `.env` file**
 
 Add your Groq API key:
 
+```env
 GROQ_API_KEY=your_api_key_here
-3. Start the server
-node server.js
-4. Open the application
+```
 
-Open:
-http://localhost:3000
-Note:
-The Doctor persona provides general health information and should not be used as a replacement for professional medical advice.
+**4. Start the server**
 
-Future Improvements:
-Save conversations permanently
-Add user authentication
-Add streaming responses
-Add markdown support for AI responses
-Deploy the application online
+```bash
+npm start
+```
+
+**5. Open the application**
+
+Visit [http://localhost:3000](http://localhost:3000).
+
+## Note
+
+The Doctor persona provides general health information and should not replace professional medical advice.
+
+## Future Improvements
+
+- Permanent conversation storage.
+- User authentication.
+- Streaming AI responses.
+- Markdown support.
+- Online deployment.
+
+## Author
+
+**Ayush Tripathi**
+
+[GitHub](https://github.com/AyushTripathi327) · [LinkedIn](https://www.linkedin.com/in/ayush-tripathi-6060b7231/)
