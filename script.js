@@ -1,11 +1,14 @@
 const chatBox = document.getElementById("chatBox");
 const input = document.getElementById("prompt");
 const sendBtn = document.getElementById("sendBtn");
+// Clear Chat button ko select karo
+const clearBtn = document.getElementById("clearBtn");
 const personaList = document.getElementById("personaList");
 const headerAvatar = document.getElementById("headerAvatar");
 const headerName = document.getElementById("headerName");
 const sidebar = document.getElementById("sidebar");
 const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
 
 const PERSONAS = [
   {
@@ -72,6 +75,8 @@ function selectPersona(persona) {
     // Input enable
     input.disabled = false;
     sendBtn.disabled = false;
+    // Clear button enable karo
+    clearBtn.disabled = false;
 
     // Placeholder update
     input.placeholder = `Message ${persona.name}...`;
@@ -150,6 +155,34 @@ function getConversation(persona) {
     return conversation[persona.id];
 }
 
+
+function clearConversation() {
+    // Agar koi persona select nahi hai
+    if (!currentPersona) {
+        return;
+    }
+
+    // Chat clear karne se pehle confirmation lo
+    const confirmClear = confirm(
+        `Are you sure you want to clear ${currentPersona.name}'s conversation?`
+    );
+
+    // Agar user cancel kare to kuch mat karo
+    if (!confirmClear) {
+        return;
+    }
+
+    // Sirf current persona ki conversation empty karo
+    conversation[currentPersona.id] = [];
+
+    // Chat screen ko clear karo
+    renderHistory([]);
+
+    // Input par focus karo
+    input.focus();
+}
+
+
 function addMessage(content, role) {
     const message = document.createElement("div");
 
@@ -166,6 +199,24 @@ function addMessage(content, role) {
     chatBox.appendChild(message);
 
     chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function showTypingIndicator() {
+    const indicator = document.createElement("div");
+
+    indicator.classList.add("message", "bot-message", "typing-indicator");
+
+    indicator.innerHTML = `
+        <span></span>
+        <span></span>
+        <span></span>
+    `;
+
+    chatBox.appendChild(indicator);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    return indicator;
 }
 
 async function sendMessage() {
@@ -199,6 +250,8 @@ async function sendMessage() {
     // Send button temporarily disable
     sendBtn.disabled = true;
 
+    const typingIndicator = showTypingIndicator();
+
     try {
         // AI response lo
         const reply = await getAIResponse(
@@ -223,10 +276,12 @@ async function sendMessage() {
             "assistant"
         );
 
-    } finally {
-        sendBtn.disabled = false;
-        input.focus();
-    }
+   } finally {
+    typingIndicator.remove();
+
+    sendBtn.disabled = false;
+    input.focus();
+  }
 }
 
 function renderHistory(hist) {
